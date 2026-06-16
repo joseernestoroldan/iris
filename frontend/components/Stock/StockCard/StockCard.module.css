@@ -1,0 +1,175 @@
+.card {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  padding: 12px;
+  background: var(--foreground);
+  border-radius: var(--corner-radius);
+  border: var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: cardEntrance 0.4s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.imageWrapper {
+  flex-shrink: 0;
+  width: 130px;
+  overflow: hidden;
+  border-radius: var(--corner-radius);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--secondary-text-color);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.totalBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--glass-text-color);
+  background: rgba(0, 0, 0, 0.15);
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.section {
+  margin-bottom: 6px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.sectionLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--glass-text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.countRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.comboPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--glass-text-color);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.12);
+  padding: 3px 8px 3px 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.comboDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.comboDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.comboDot + .comboDot {
+  margin-left: -3px;
+}
+
+.sizeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--glass-text-color);
+  white-space: nowrap;
+}
+
+.sizeTag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--glass-text-color);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    max-width: 180px;
+  }
+
+  .title {
+    font-size: 0.9rem;
+  }
+}
