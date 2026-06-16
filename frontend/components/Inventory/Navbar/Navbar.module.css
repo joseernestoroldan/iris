@@ -1,0 +1,25 @@
+.navbar{
+    width: 100%;
+    background-color: var(--foreground);
+    padding: 10px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--corner-radius);
+}
+
+.container{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+}
+
+.dashboardLink{
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}

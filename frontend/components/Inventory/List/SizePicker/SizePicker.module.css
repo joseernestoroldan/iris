@@ -1,0 +1,192 @@
+.pickerWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 260px;
+  max-width: 320px;
+  flex: 1;
+}
+
+.pickerHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--secondary-text-color);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.pickerIcon {
+  opacity: 1;
+}
+
+.pickerTitle {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary-text-color);
+  font-weight: bold;
+}
+
+.pickerValue {
+  margin-left: auto;
+  color: var(--secondary-text-color);
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--corner-radius);
+  transition: all 0.3s ease;
+}
+
+/* Slider Track */
+.sliderTrackArea {
+  position: relative;
+  height: 28px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+.trackBg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+.trackFill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 4px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(219, 208, 183, 0.8),
+    rgba(237, 215, 251, 0.9)
+  );
+  border-radius: 9999px;
+  transition: width 0.15s ease-out;
+}
+
+.sliderDragging .trackFill {
+  transition: none;
+}
+
+/* Ticks */
+.ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translate(-50%, -50%);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.tickActive {
+  background: rgba(237, 215, 251, 0.7);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Draggable Thumb */
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sliderDragging .thumb {
+  transition: none;
+}
+
+.thumbInner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0e6d3, #edd7fb);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.thumbActive .thumbInner {
+  transform: scale(1.25);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 0 0 2px rgba(237, 215, 251, 0.3);
+}
+
+.thumbGlow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(237, 215, 251, 0.25) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sliderTrackArea:hover .thumbGlow,
+.thumbActive .thumbGlow {
+  opacity: 1;
+}
+
+/* Size Labels */
+.sizeLabels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.sizeLabel {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--glass-text-color);
+  opacity: 0.3;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--corner-radius);
+  transition: all 0.25s ease;
+  text-align: center;
+  min-width: 24px;
+}
+
+.sizeLabel:hover {
+  opacity: 0.6;
+}
+
+.sizeLabelActive {
+  color: var(--secondary-text-color);
+  opacity: 0.95;
+  background: rgba(255, 255, 255, 0.08);
+}

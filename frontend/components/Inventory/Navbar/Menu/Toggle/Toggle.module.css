@@ -1,0 +1,81 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--foreground);
+  border-radius: var(--corner-radius);
+  padding: 0.2rem;
+}
+
+.btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: calc(var(--corner-radius) - 1px);
+  color: var(--secondary-text-color);
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.active .icon {
+  animation: iconPop 0.35s ease;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.active .label {
+  animation: labelFade 0.35s ease;
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes labelFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

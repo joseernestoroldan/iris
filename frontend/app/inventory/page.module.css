@@ -1,0 +1,23 @@
+.container{
+    width: 100%;
+    max-width: var(--max-width);
+    padding: var(--padding-container);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    position: relative;
+}
+
+.noProductsTag {
+    position: absolute;
+    top: 2px;
+    right: 20px;
+    font-size: 12px;
+    background-color: var(--foreground);
+    padding: 5px;
+    border-radius: var(--corner-radius);
+    color: var(--secondary-text-color);
+
+}
