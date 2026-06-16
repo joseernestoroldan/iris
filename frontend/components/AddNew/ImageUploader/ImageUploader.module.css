@@ -1,0 +1,349 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(50, 50, 50, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.uploadArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 160px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border-radius: var(--corner-radius);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.uploadArea:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.uploadIcon {
+  font-size: 2rem;
+  color: #f0f0f0;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.uploadText {
+  font-size: 0.85rem;
+  color: #f0f0f0;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.previewArea {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  max-height: 340px;
+  overflow: hidden;
+  border-radius: var(--corner-radius);
+  background: rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cropOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.cropMaskTop {
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.cropMidRow {
+  display: flex;
+  flex: 1;
+}
+
+.cropMaskSide {
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.cropRegion {
+  flex: 1;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  pointer-events: auto;
+  cursor: move;
+}
+
+.cropMaskBottom {
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* -- Crop edge handles (thin bars at midpoint) -- */
+
+.cropHandleTop,
+.cropHandleBottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 2;
+}
+
+.cropHandleTop {
+  top: -2px;
+}
+
+.cropHandleBottom {
+  bottom: -2px;
+}
+
+.cropRegion:hover .cropHandleTop,
+.cropRegion:hover .cropHandleBottom,
+.cropRegion:hover .cropHandleLeft,
+.cropRegion:hover .cropHandleRight {
+  opacity: 1;
+}
+
+.cropHandleLeft,
+.cropHandleRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 24px;
+  width: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 2;
+}
+
+.cropHandleLeft {
+  left: -2px;
+}
+
+.cropHandleRight {
+  right: -2px;
+}
+
+.cropHandle {
+  position: absolute;
+  z-index: 1;
+}
+
+/* -- Hotspot -- */
+
+.hotspotRect {
+  position: absolute;
+  border: 1.5px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  transition: border-color 0.15s;
+}
+
+.hotspotRect:hover {
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.hotspotCross {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  cursor: move;
+  z-index: 4;
+}
+
+.hotspotCross::before,
+.hotspotCross::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.hotspotCross::before {
+  width: 2px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hotspotCross::after {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* -- Hotspot corner handles -- */
+
+.hotspotCorner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.hotspotCorner:hover {
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.hotspotRect:hover .hotspotCorner {
+  opacity: 1;
+}
+
+/* -- Toolbar -- */
+
+.toolbarRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.removeBtn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f0f0f0;
+  padding: 4px 12px;
+  border-radius: var(--corner-radius);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  font-family: inherit;
+}
+
+.removeBtn:hover {
+  opacity: 1;
+}
+
+.expandBtn {
+  background: none;
+  border: none;
+  color: #f0f0f0;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-family: inherit;
+}
+
+.expandBtn:hover {
+  opacity: 1;
+}
+
+.adjustments {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: var(--corner-radius);
+}
+
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f0f0f0;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.sectionTitle:first-child {
+  margin-top: 0;
+}
+
+.rangeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeLabel {
+  font-size: 0.75rem;
+  color: #f0f0f0;
+  opacity: 0.85;
+  min-width: 60px;
+  font-weight: 600;
+}
+
+.range {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  cursor: pointer;
+  border: none;
+}
+
+.rangeValue {
+  font-size: 0.75rem;
+  color: #f0f0f0;
+  opacity: 0.85;
+  min-width: 36px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.hiddenInput {
+  display: none;
+}

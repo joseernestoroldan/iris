@@ -1,0 +1,36 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(50, 50, 50, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input {
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  outline: none;
+  height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--corner-radius);
+  color: #f0f0f0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.input:focus {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.input::placeholder {
+  color: #f0f0f0;
+  opacity: 0.5;
+}
