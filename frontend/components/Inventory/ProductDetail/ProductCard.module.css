@@ -1,0 +1,220 @@
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem;
+  background: var(--foreground);
+  border-radius: var(--corner-radius);
+  border: var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: cardEntrance 0.45s ease both;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px -8px rgba(0, 0, 0, 0.25);
+}
+
+.imageWrapper {
+  flex-shrink: 0;
+  width: 130px;
+  height: 173px;
+  border-radius: var(--corner-radius);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.card:hover .image {
+  transform: scale(1.06);
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary-text-color);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--corner-radius);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease;
+}
+
+.card:hover .price {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.metaGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.metaLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.metaValue {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary-text-color);
+}
+
+.colorList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.colorDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  display: inline-block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.colorDot:hover {
+  transform: scale(1.35);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.categoryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.categoryBadge {
+  font-size: 0.68rem;
+  color: var(--glass-text-color);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.card:hover .categoryBadge {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sellButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  align-self: flex-end;
+  margin-top: 0.25rem;
+  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--corner-radius);
+  color: rgb(115, 180, 95);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.08);
+  transition: all 0.25s ease;
+}
+
+.sellButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.sellButton:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.85rem;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: 220px;
+  }
+
+  .header {
+    justify-content: flex-start;
+  }
+
+  .metaGrid {
+    gap: 0.6rem 1rem;
+  }
+}

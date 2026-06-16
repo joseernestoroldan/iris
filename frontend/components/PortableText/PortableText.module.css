@@ -1,0 +1,56 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.paragraph {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--primary-text-color);
+  margin: 0;
+}
+
+.h1, .h2, .h3 {
+  color: var(--secondary-text-color);
+  font-weight: 600;
+  margin: 0;
+}
+
+.h1 { font-size: 1.4rem; }
+.h2 { font-size: 1.15rem; }
+.h3 { font-size: 1rem; }
+
+.blockquote {
+  border-left: 3px solid rgba(219, 208, 183, 0.5);
+  padding-left: 1rem;
+  margin: 0;
+  color: var(--primary-text-color);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.listItem {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--primary-text-color);
+}
+
+.root a {
+  color: rgba(219, 208, 183, 0.9);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.root a:hover {
+  color: rgba(219, 208, 183, 1);
+}

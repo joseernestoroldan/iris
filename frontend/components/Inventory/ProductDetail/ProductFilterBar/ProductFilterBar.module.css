@@ -1,0 +1,250 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bar {
+  position: relative;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--foreground);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.03em;
+  color: var(--primary-text-color);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.pill:active {
+  transform: translateY(0);
+}
+
+.pillActive {
+  border-color:  rgba(143, 136, 121, 0.9);
+  color: rgba(143, 136, 121, 0.9);
+  background: rgba(219, 208, 183, 0.08);
+}
+
+.pillActive:hover {
+  background: rgba(219, 208, 183, 0.12);
+  border-color: rgba(219, 208, 183, 0.6);
+  color: rgba(219, 208, 183, 1);
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+  opacity: 0.6;
+}
+
+.pill:hover .chevron {
+  opacity: 1;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(219, 208, 183, 0.18);
+  color:  rgba(143, 136, 121, 0.9);
+  border-radius: 9999px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  background: transparent;
+  border: 1px solid rgb(199, 139, 66);
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  color: rgb(199, 139, 66);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.resetBtn:hover {
+  border-color: rgba(230, 180, 120, 0.35);
+  color: rgba(230, 180, 120, 0.9);
+  background: rgba(230, 180, 120, 0.06);
+  transform: translateY(-1px);
+}
+
+.resetBtn:active {
+  transform: translateY(0);
+}
+
+.dropdownWrapper {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  z-index: 50;
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropdown {
+  min-width: 190px;
+  padding: 0.4rem;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: calc(var(--corner-radius) + 4px);
+  box-shadow:
+    0 12px 40px -8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+  position: relative;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.item:active {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.checkbox {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  position: relative;
+}
+
+.item:hover .checkbox {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.checkbox:checked {
+  background: rgba(219, 208, 183, 0.85);
+  border-color: rgba(219, 208, 183, 0.85);
+}
+
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  border: solid rgba(0, 0, 0, 0.75);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-1px);
+  top: 50%;
+  left: 50%;
+  margin-top: -4.5px;
+  margin-left: -2.5px;
+}
+
+.itemLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--secondary-text-color);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.colorDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.emptyDropdown {
+  font-size: 0.78rem;
+  color: var(--primary-text-color);
+  padding: 0.5rem 0.6rem;
+  opacity: 0.5;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .pills {
+    gap: 0.35rem;
+  }
+
+  .pill {
+    font-size: 0.72rem;
+    padding: 0.32rem 0.6rem;
+  }
+
+  .dropdownWrapper {
+    left: 0;
+    right: auto;
+  }
+
+  .dropdown {
+    min-width: 160px;
+  }
+}
